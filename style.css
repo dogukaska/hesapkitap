@@ -41,6 +41,7 @@
 }
 .calculators .result-row dt { color: var(--mute); }
 .calculators .result-row dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; }
+.calculators .result-row a { color: inherit; text-underline-offset: .2em; }
 .calculators .calculator-list .button { display: grid; align-content: start; gap: 4px; padding: 8px; }
 .calculator-list .summary { color: var(--mute); font-size: .75rem; }
 @media (max-width: 480px) {

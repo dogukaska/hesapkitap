@@ -7,3 +7,5 @@ Zam, indirim, yaş, yüzde, KDV, gün farkı, tarihe gün ekleme ve çıkarma, s
 Hesaplama araçları ve doğrulama testleri OpenAI Codex desteğiyle geliştirildi. Hesaplamalar tarayıcıda yerel olarak yapılır.
 
 Mobil form düzeni ve yerleşim kontrolleri OpenAI Codex desteğiyle güncellendi.
+
+Kargo Desisi ve TV ve Monitör Ölçüsü OpenAI Codex desteğiyle eklendi.

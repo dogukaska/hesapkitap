@@ -1,4 +1,4 @@
-import { CALCULATORS } from "./catalog.js?v=1";
+import { CALCULATORS } from "./catalog.js?v=2";
 import { ageAt, clockDuration, datesBetween, shiftDate, turkeyToday } from "./calendar.js?v=1";
 import {
   changeAmount, changeRate, comparePrices, fuelCost, money, number, originalAmount,
@@ -7,6 +7,7 @@ import {
 
 const int = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 });
 const numeric = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 6 });
+const dimensions = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 2 });
 const date = new Intl.DateTimeFormat("tr-TR", { dateStyle: "long", timeZone: "UTC" });
 const dateLabel = (value) => date.format(new Date(value + "T00:00:00Z"));
 
@@ -29,6 +30,12 @@ const timeField = (name, label) => ({ name, label, type: "time" });
 const integer = (name, label, initial) => ({ name, label, kind: "integer", initial });
 const select = (name, label, options) => ({ name, label, type: "select", options });
 const row = (label, value) => ({ label, value });
+
+function positive(value) {
+  const result = number(value);
+  if (result <= 0) throw new RangeError("Sıfırdan büyük bir değer gir.");
+  return result;
+}
 
 function priceTool(id, direction) {
   const isIncrease = direction === 1;
@@ -219,6 +226,40 @@ const definitions = [
     fields: [field("a", "İlk miktar"), field("b", "İlk miktarın karşılığı"),
       field("c", "Yeni miktar")],
     calculate: (values) => [row("Yeni miktarın karşılığı", num(proportion(number(values.a), number(values.b), number(values.c))))],
+  },
+  {
+    id: "desi",
+    fields: [field("width", "En (cm)", "40"), field("length", "Boy (cm)", "30"),
+      field("height", "Yükseklik (cm)", "20"), integer("divisor", "Hacim böleni", "3000")],
+    note: "Kargo firmasının kullandığı böleni biliyorsan değiştirebilirsin.",
+    calculate(values) {
+      const volume = positive(values.width) * positive(values.length) * positive(values.height);
+      const divisor = positive(values.divisor);
+      if (!Number.isSafeInteger(divisor)) throw new RangeError("Hacim bölenini tam sayı olarak gir.");
+      return [row("Kargo desisi", num(volume / divisor) + " desi"), row("Koli hacmi", num(volume / 1000) + " L")];
+    },
+  },
+  {
+    id: "ekran-olcusu",
+    fields: [field("diagonal", "Ekran köşegeni (inç)", "55"),
+      select("ratio", "Ekran oranı", ["16:9", "16:10", "21:9", "32:9", "4:3"].map(ratio => [ratio, ratio]))],
+    note: "Sonuç ekran alanının ölçüsüdür. Çerçeve ve ayak ölçüleri için cihazın teknik bilgilerine bak.",
+    calculate(values) {
+      const diagonal = positive(values.diagonal) * 2.54;
+      if (!Number.isFinite(diagonal)) throw new RangeError("Ekran boyutu hesaplanabilir aralığın dışında.");
+      const [x, y] = values.ratio.split(":").map(Number);
+      const scale = diagonal / Math.hypot(x, y);
+      const width = x * scale;
+      const height = y * scale;
+      const result = [row("Ekran eni", dimensions.format(width) + " cm"),
+        row("Ekran boyu", dimensions.format(height) + " cm"),
+        row("Köşegen", dimensions.format(diagonal) + " cm")];
+      if (width > 0 && height > 0 && width <= 2000 && height <= 500) {
+        const params = new URLSearchParams({ ekranEni: Math.ceil(width), ekranBoyu: Math.ceil(height) });
+        result.push({ ...row("Oda yerleşimi", "Oda planında aç"), href: "/ev/yerlesim/?" + params + "#furniture" });
+      }
+      return result;
+    },
   },
 ];
 

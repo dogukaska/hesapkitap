@@ -1,5 +1,5 @@
 import { $, element } from "/gunluk/common.js?v=1";
-import { tools } from "./tools.js?v=1";
+import { tools } from "./tools.js?v=2";
 
 const form = $("calculator");
 const mode = $("mode");
@@ -72,9 +72,11 @@ if (tool) {
     try {
       const rows = current().calculate(Object.fromEntries(new FormData(form)));
       const list = element("dl", undefined, { class: "results" });
-      for (const { label, value } of rows) {
+      for (const { label, value, href } of rows) {
         const item = element("div", undefined, { class: "result-row" });
-        item.append(element("dt", label), element("dd", value));
+        const detail = element("dd", href ? undefined : value);
+        if (href) detail.append(element("a", value, { href }));
+        item.append(element("dt", label), detail);
         list.append(item);
       }
       $("result").replaceChildren(element("h2", "Sonuç"), list);

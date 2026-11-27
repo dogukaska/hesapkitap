@@ -11,4 +11,6 @@ export const CALCULATORS = [
   { id: "yakit", name: "Yakıt Maliyeti", desc: "Yolculuğun yakıt tutarını hesapla", terms: "benzin mazot motorin km LPG litre tüketim yol", icon: "exchange" },
   { id: "hesap-bolus", name: "Hesap Bölüşme", desc: "Bahşişi ve kişi başına tutarı hesapla", terms: "bahşiş restoran hesap böl bölüştür adisyon kişi", icon: "exchange" },
   { id: "oran", name: "Oran Orantı", desc: "Doğru orantıda eksik değeri bul", terms: "doğru orantı üçlü kural ölçek çapraz çarpım", icon: "exchange" },
+  { id: "desi", name: "Kargo Desisi", desc: "Koli ölçülerinden desiyi hesapla", terms: "kargo desi paket hacim koli gönderi", icon: "file" },
+  { id: "ekran-olcusu", name: "TV ve Monitör Ölçüsü", desc: "İnçten ekranın enini ve boyunu bul", terms: "televizyon ekran monitör inç santimetre çapraz boyut 16:9", icon: "image" },
 ];
