@@ -4,4 +4,6 @@ Zam, indirim, yaş, yüzde, KDV, gün farkı, tarihe gün ekleme ve çıkarma, s
 
 [Hesaplama araçlarını aç](https://dogukaska.github.io/hesapkitap/)
 
-Hesaplama araçları ve doğrulama testleri, [Hesaplama.com](https://hesaplama.com/) örnekleri incelenerek OpenAI Codex desteğiyle geliştirildi. Araçlar ve hesaplama testleri Dijital Çakı deposundan OpenAI Codex desteğiyle taşındı.
+Hesaplama araçları ve doğrulama testleri OpenAI Codex desteğiyle geliştirildi. Hesaplamalar tarayıcıda yerel olarak yapılır.
+
+Mobil form düzeni ve yerleşim kontrolleri OpenAI Codex desteğiyle güncellendi.

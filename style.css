@@ -4,10 +4,26 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
+.calculators .fields { align-items: end; }
 .calculators .field { min-width: 0; }
 .calculators .field label { margin-bottom: 4px; }
-.calculators .field :is(input, select) { min-width: 0; max-width: 100%; }
-.calculators input[type="date"], .calculators input[type="time"] { display: block; }
+.calculators .field > :is(input, select) {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  block-size: max(var(--control-height), 2.25em);
+}
+.calculators .field > :is(input[type="date"], input[type="time"]) {
+  -webkit-appearance: none;
+  appearance: none;
+}
+.calculators input::-webkit-date-and-time-value {
+  min-width: 0;
+  margin: 0;
+  text-align: start;
+}
 .calculators #mode-field { margin-bottom: 10px; }
 .calculators .check-row { grid-column: 1 / -1; }
 .calculators .check-row input { flex: 0 0 auto; }
@@ -27,6 +43,6 @@
 .calculators .result-row dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; }
 .calculators .calculator-list .button { display: grid; align-content: start; gap: 4px; padding: 8px; }
 .calculator-list .summary { color: var(--mute); font-size: .75rem; }
-@media (max-width: 400px) {
+@media (max-width: 480px) {
   .calculators .fields { grid-template-columns: minmax(0, 1fr); }
 }
