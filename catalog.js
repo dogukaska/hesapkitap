@@ -1,6 +1,6 @@
 export const CALCULATORS = [
   { id: "zam", name: "Zam Oranı Hesaplama", desc: "Yeni tutarı veya artış yüzdesini bul", terms: "maaş fiyat zam yüzdesi artış ücret", icon: "exchange" },
-  { id: "indirim", name: "İndirim Hesaplama", desc: "İndirimli fiyatı veya indirim yüzdesini bul", terms: "etiket fiyatı iskonto kampanya yüzde", icon: "exchange" },
+  { id: "indirim", name: "İndirim Hesaplama", desc: "İndirimli fiyatı veya indirim yüzdesini bul", terms: "etiket fiyatı iskonto kampanya yüzde ardışık indirim kupon", icon: "exchange" },
   { id: "yas", name: "Yaş Hesaplama", desc: "Yaşını ve doğum gününe kalan süreyi gör", terms: "doğum günü yaş yıl ay gün", icon: "note" },
   { id: "yuzde", name: "Yüzde Hesaplama", desc: "Yüzde, oran ve değişimi hesapla", terms: "matematik yüzdesi bölme yüzde farkı", icon: "exchange" },
   { id: "kdv", name: "KDV Hesaplama", desc: "KDV dahil, hariç ve vergi tutarını bul", terms: "matrah vergi fatura oran", icon: "file" },
@@ -13,4 +13,9 @@ export const CALCULATORS = [
   { id: "oran", name: "Oran Orantı", desc: "Doğru orantıda eksik değeri bul", terms: "doğru orantı üçlü kural ölçek çapraz çarpım", icon: "exchange" },
   { id: "desi", name: "Kargo Desisi", desc: "Koli ölçülerinden desiyi hesapla", terms: "kargo desi paket hacim koli gönderi", icon: "file" },
   { id: "ekran-olcusu", name: "TV ve Monitör Ölçüsü", desc: "İnçten ekranın enini ve boyunu bul", terms: "televizyon ekran monitör inç santimetre çapraz boyut 16:9", icon: "image" },
+  {"id": "birim", "name": "Birim Dönüştürücü", "desc": "Uzunluk, kütle, hacim, alan, sıcaklık, hız ve dosya boyutu çevir", "terms": "inç santimetre metre kilogram gram litre fahrenhayt fahrenheit kelvin mil dekar hektar gigabayt megabayt", "icon": "exchange"},
+  {"id": "elektrik", "name": "Elektrik Tüketim Maliyeti", "desc": "Bir cihazın seçilen sürede tükettiği elektriği ve tutarı hesapla", "terms": "elektrik fatura tahmini watt kWh cihaz enerji kilovatsaat", "icon": "exchange"},
+  {"id": "kar-marji", "name": "Kâr Marjı ve Satış Fiyatı", "desc": "Maliyetten kârı veya hedef marjla satış fiyatını bul", "terms": "kar zarar satış fiyatı brüt marj maliyet üzerine ekleme ticaret", "icon": "exchange"},
+  {"id": "basabas", "name": "Başabaş Noktası", "desc": "Giderleri karşılamak için kaç ürün satılmalı hesapla", "terms": "başa baş başabaş maliyet gelir işletme eşik kâra geçiş", "icon": "exchange"},
+  {"id": "birikim", "name": "Birikim Hedefi", "desc": "Düzenli aylık birikimle hedefine kaç ayda ulaşacağını bul", "terms": "tasarruf plan para biriktirme aylık hedef birikim bütçe", "icon": "exchange"},
 ];
