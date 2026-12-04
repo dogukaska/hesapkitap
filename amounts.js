@@ -142,3 +142,44 @@ export function fuelCost(distance, consumption, price) {
     perKm: roundDivide(price * average.units * 100n, average.scale * 100n),
   };
 }
+
+export function electricityCost(watts, hours, days, unitPrice) {
+  const w = fraction(watts), h = fraction(hours), price = fraction(unitPrice);
+  if (w.units < 0n || h.units < 0n || h.units > 24n * h.scale || price.units < 0n) {
+    throw new RangeError("Gücü ve fiyatı sıfır veya üstünde, günlük süreyi 0 ile 24 saat arasında gir.");
+  }
+  if (!Number.isSafeInteger(days) || days < 1) throw new RangeError("Gün sayısını pozitif tam sayı gir.");
+  const usage = w.units * h.units * BigInt(days);
+  const divisor = w.scale * h.scale * 1000n;
+  return { kwh: Number(usage) / Number(divisor), cost: roundDivide(usage * price.units * 100n, divisor * price.scale) };
+}
+
+export function grossMargin(cost, sale) {
+  const profit = sale - cost;
+  return {
+    profit,
+    margin: sale === 0n ? null : Number(profit) / Number(sale) * 100,
+    markup: cost === 0n ? null : Number(profit) / Number(cost) * 100,
+  };
+}
+
+export function marginPrice(cost, target) {
+  const { units, base } = rate(target, true);
+  if (cost <= 0n || units === base) throw new RangeError("Maliyeti pozitif, hedef marjı %100’den küçük gir.");
+  const denominator = base - units;
+  return (cost * base + denominator - 1n) / denominator;
+}
+
+export function breakEven(fixedCost, price, variableCost) {
+  const contribution = price - variableCost;
+  if (contribution <= 0n) throw new RangeError("Birim satış fiyatı birim değişken maliyetten yüksek olmalı.");
+  const units = (fixedCost + contribution - 1n) / contribution;
+  return { units, revenue: units * price, contribution };
+}
+
+export function savingMonths(goal, saved, monthly) {
+  if (goal <= 0n) throw new RangeError("Hedef tutarı sıfırdan büyük gir.");
+  const remaining = saved < goal ? goal - saved : 0n;
+  if (remaining && monthly <= 0n) throw new RangeError("Kalan hedef için aylık birikimi sıfırdan büyük gir.");
+  return { remaining, months: remaining ? (remaining + monthly - 1n) / monthly : 0n };
+}

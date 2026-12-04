@@ -9,3 +9,5 @@ Hesaplama araçları ve doğrulama testleri OpenAI Codex desteğiyle geliştiril
 Mobil form düzeni ve yerleşim kontrolleri OpenAI Codex desteğiyle güncellendi.
 
 Kargo Desisi ve TV ve Monitör Ölçüsü OpenAI Codex desteğiyle eklendi.
+
+Birim Dönüştürücü, Elektrik Tüketim Maliyeti, Kâr Marjı ve Satış Fiyatı, Başabaş Noktası ve Birikim Hedefi aynı hesaplama menüsünden açılır. İndirim Hesaplama, peş peşe uygulanan iki indirimden sonraki fiyatı da gösterir.

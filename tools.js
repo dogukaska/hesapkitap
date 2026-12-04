@@ -1,9 +1,12 @@
-import { CALCULATORS } from "./catalog.js?v=2";
+import { CALCULATORS } from "./catalog.js?v=3";
 import { ageAt, clockDuration, datesBetween, shiftDate, turkeyToday } from "./calendar.js?v=1";
 import {
+  breakEven, electricityCost, grossMargin, marginPrice, savingMonths,
   changeAmount, changeRate, comparePrices, fuelCost, money, number, originalAmount,
   percentage, proportion, splitBill, vat,
-} from "./amounts.js?v=1";
+} from "./amounts.js?v=2";
+
+import { convertUnit, unitGroups } from "./units.js?v=1";
 
 const int = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 });
 const numeric = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 6 });
@@ -12,6 +15,7 @@ const date = new Intl.DateTimeFormat("tr-TR", { dateStyle: "long", timeZone: "UT
 const dateLabel = (value) => date.format(new Date(value + "T00:00:00Z"));
 
 function fixed(value, digits) {
+  if (value < 0n) return "-" + fixed(-value, digits);
   const divisor = 10n ** BigInt(digits);
   return int.format(value / divisor) + "," + (value % divisor).toString().padStart(digits, "0");
 }
@@ -82,9 +86,24 @@ const vatResult = (result) => [
 
 const unitLabels = { adet: "adet", kg: "kg", l: "L", m: "m" };
 
+const unitFormat = new Intl.NumberFormat("tr-TR", { maximumSignificantDigits: 12 });
+
+const discount = priceTool("indirim", -1);
+discount.modes.push({
+  id: "successive", label: "Ardışık iki indirim",
+  fields: [field("old", "Etiket fiyatı (TL)"), field("first", "İlk indirim (%)"), field("second", "İkinci indirim (%)")],
+  note: "İkinci indirim ilk indirimli fiyata uygulanır. Her aşamada kuruşa yuvarlanır.",
+  calculate(values) {
+    const original = money(values.old);
+    const first = changeAmount(original, values.first, -1).total;
+    const final = changeAmount(first, values.second, -1).total;
+    return [row("İlk indirimli fiyat", tl(first)), row("Son fiyat", tl(final)), row("Toplam indirim", tl(original - final))];
+  },
+});
+
 const definitions = [
   priceTool("zam", 1),
-  priceTool("indirim", -1),
+  discount,
   {
     id: "yas",
     fields: [calendarField("birth", "Doğum tarihi"), calendarField("asOf", "Hesaplama tarihi", turkeyToday)],
@@ -259,6 +278,78 @@ const definitions = [
         result.push({ ...row("Oda yerleşimi", "Oda planında aç"), href: "/ev/yerlesim/?" + params + "#furniture" });
       }
       return result;
+    },
+  },
+  {
+    id: "birim",
+    modes: unitGroups.map(group => {
+      const [id, label, units] = group;
+      const options = units.map(([unit]) => [unit, unit]);
+      return {
+        id, label,
+        fields: [field("value", "Değer"), select("from", "Kaynak birim", options),
+          select("to", "Hedef birim", [...options.slice(1), options[0]])],
+        calculate(values) {
+          const converted = convertUnit(number(values.value), group, values.from, values.to);
+          if (!Number.isFinite(converted)) throw new RangeError("Sonuç hesaplanabilir aralığın dışında.");
+          return [row("Karşılığı", unitFormat.format(converted) + " " + values.to)];
+        },
+      };
+    }),
+  },
+  {
+    id: "elektrik",
+    fields: [field("watts", "Cihaz gücü (W)", "1500"), field("hours", "Günlük çalışma (saat)", "2"),
+      integer("days", "Gün sayısı", "30"), field("price", "Elektrik birim fiyatı (TL/kWh)")],
+    note: "Kendi birim fiyatını gir. Tutar sabit güç ve kullanım süresine göre tahmin edilir.",
+    calculate(values) {
+      const result = electricityCost(values.watts, values.hours, number(values.days), values.price);
+      return [row("Elektrik tüketimi", num(result.kwh) + " kWh"), row("Tahmini maliyet", tl(result.cost))];
+    },
+  },
+  {
+    id: "kar-marji",
+    note: "Maliyet ve satış tutarlarını aynı vergi esasına göre gir.",
+    modes: [
+      {
+        id: "margin", label: "Alış ve satıştan kârı bul",
+        fields: [field("cost", "Birim maliyet (TL)"), field("sale", "Birim satış fiyatı (TL)")],
+        calculate(values) {
+          const result = grossMargin(money(values.cost), money(values.sale));
+          return [row("Birim kâr / zarar", tl(result.profit)),
+            row("Satış fiyatına göre kâr marjı", result.margin === null ? "Tanımsız" : percent(result.margin)),
+            row("Maliyete göre kâr oranı", result.markup === null ? "Tanımsız" : percent(result.markup))];
+        },
+      },
+      {
+        id: "price", label: "Hedef marjdan fiyatı bul",
+        fields: [field("cost", "Birim maliyet (TL)"), field("target", "Hedef brüt marj (%)")],
+        calculate(values) {
+          const cost = money(values.cost), price = marginPrice(cost, values.target);
+          return [row("En düşük satış fiyatı", tl(price)), row("Birim kâr", tl(price - cost))];
+        },
+      },
+    ],
+  },
+  {
+    id: "basabas",
+    fields: [field("fixed", "Dönemin sabit gideri (TL)"), field("variable", "Birim değişken maliyet (TL)"),
+      field("price", "Birim satış fiyatı (TL)")],
+    note: "Birim maliyetin ve satış fiyatının sabit kaldığı kabul edilir.",
+    calculate(values) {
+      const result = breakEven(money(values.fixed), money(values.price), money(values.variable));
+      return [row("Gerekli satış", int.format(result.units) + " adet"), row("Bu satıştan ciro", tl(result.revenue)),
+        row("Birim katkı", tl(result.contribution))];
+    },
+  },
+  {
+    id: "birikim",
+    fields: [field("goal", "Hedef tutar (TL)"), { ...field("saved", "Mevcut birikim (TL)"), initial: "0" },
+      field("monthly", "Aylık birikim (TL)")],
+    note: "Her ay aynı tutar eklenir. Faiz ve fiyat değişimleri hesaba katılmaz.",
+    calculate(values) {
+      const result = savingMonths(money(values.goal), money(values.saved), money(values.monthly));
+      return [row("Hedefe kalan", tl(result.remaining)), row("Gereken süre", int.format(result.months) + " ay")];
     },
   },
 ];
