@@ -57,8 +57,6 @@ if (tool) {
   document.title = tool.name + " · Dijital Çakı";
   $("title").textContent = tool.name;
   $("description").textContent = tool.desc + ".";
-  $("back").href = "./";
-  $("back").textContent = "Hesaplama araçları";
   form.hidden = false;
   if (tool.modes) {
     mode.replaceChildren(...tool.modes.map(({ id, label }) => option(id, label)));
