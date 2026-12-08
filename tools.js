@@ -346,7 +346,7 @@ const definitions = [
     id: "kredi",
     fields: [field("principal", "Kredi tutarı (TL)", "100.000"), field("rate", "Aylık faiz oranı (%)", "3,49"),
       integer("months", "Vade (ay)", "12"),
-      select("type", "Kredi türü", [["tuketici", "İhtiyaç veya taşıt (KKDF ve BSMV dahil)"], ["konut", "Konut (vergisiz)"]])],
+      select("type", "Kredi türü", [["tuketici", "İhtiyaç veya taşıt"], ["konut", "Konut (vergisiz)"]])],
     note: "İhtiyaç ve taşıt kredilerinde faize %15 KKDF ve %15 BSMV eklenir. Dosya masrafı ve sigorta dahil değildir.",
     calculate(values) {
       const result = loanPayment(money(values.principal), values.rate, values.months, values.type === "konut" ? 0 : 0.3);

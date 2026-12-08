@@ -1,5 +1,5 @@
 import { $, element } from "/gunluk/common.js?v=1";
-import { tools } from "./tools.js?v=4";
+import { tools } from "./tools.js?v=5";
 
 const form = $("calculator");
 const mode = $("mode");
