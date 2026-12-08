@@ -17,5 +17,6 @@ export const CALCULATORS = [
   {"id": "elektrik", "name": "Elektrik Tüketim Maliyeti", "desc": "Bir cihazın seçilen sürede tükettiği elektriği ve tutarı hesapla", "terms": "elektrik fatura tahmini watt kWh cihaz enerji kilovatsaat", "icon": "exchange"},
   {"id": "kar-marji", "name": "Kâr Marjı ve Satış Fiyatı", "desc": "Maliyetten kârı veya hedef marjla satış fiyatını bul", "terms": "kar zarar satış fiyatı brüt marj maliyet üzerine ekleme ticaret", "icon": "exchange"},
   {"id": "basabas", "name": "Başabaş Noktası", "desc": "Giderleri karşılamak için kaç ürün satılmalı hesapla", "terms": "başa baş başabaş maliyet gelir işletme eşik kâra geçiş", "icon": "exchange"},
+  {"id": "kredi", "name": "Kredi Taksit Hesaplama", "desc": "Aylık taksiti, toplam geri ödemeyi ve vergiyi gör", "terms": "kredi taksit faiz ihtiyaç kredisi taşıt konut kkdf bsmv vade geri ödeme banka", "icon": "exchange"},
   {"id": "birikim", "name": "Birikim Hedefi", "desc": "Düzenli aylık birikimle hedefine kaç ayda ulaşacağını bul", "terms": "tasarruf plan para biriktirme aylık hedef birikim bütçe", "icon": "exchange"},
 ];

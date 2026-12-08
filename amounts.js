@@ -183,3 +183,23 @@ export function savingMonths(goal, saved, monthly) {
   if (remaining && monthly <= 0n) throw new RangeError("Kalan hedef için aylık birikimi sıfırdan büyük gir.");
   return { remaining, months: remaining ? (remaining + monthly - 1n) / monthly : 0n };
 }
+
+/**
+ * Eşit taksitli kredi. principal kuruş (BigInt), aylık faiz yüzdesi, vade ay.
+ * taxRate: faize eklenen vergi oranı (ihtiyaç/taşıt kredisinde KKDF %15 + BSMV %15 = 0,30).
+ */
+export function loanPayment(principal, monthlyRate, months, taxRate = 0) {
+  if (principal <= 0n) throw new RangeError("Kredi tutarını sıfırdan büyük gir.");
+  const m = Number(months);
+  if (!Number.isInteger(m) || m < 1 || m > 600) throw new RangeError("Vadeyi 1 ile 600 ay arasında gir.");
+  const r = number(monthlyRate);
+  if (r < 0 || r > 50) throw new RangeError("Aylık faizi %0 ile %50 arasında gir.");
+  const effective = r / 100 * (1 + taxRate);
+  const p = Number(principal);
+  const payment = effective === 0 ? p / m : p * effective / (1 - (1 + effective) ** -m);
+  const installment = BigInt(Math.round(payment));
+  const total = installment * BigInt(m);
+  const cost = total - principal;
+  const interest = taxRate ? BigInt(Math.round(Number(cost) / (1 + taxRate))) : cost;
+  return { installment, total, cost, interest, tax: cost - interest };
+}

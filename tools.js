@@ -1,10 +1,10 @@
-import { CALCULATORS } from "./catalog.js?v=3";
+import { CALCULATORS } from "./catalog.js?v=4";
 import { ageAt, clockDuration, datesBetween, shiftDate, turkeyToday } from "./calendar.js?v=1";
 import {
-  breakEven, electricityCost, grossMargin, marginPrice, savingMonths,
+  breakEven, electricityCost, grossMargin, loanPayment, marginPrice, savingMonths,
   changeAmount, changeRate, comparePrices, fuelCost, money, number, originalAmount,
   percentage, proportion, splitBill, vat,
-} from "./amounts.js?v=2";
+} from "./amounts.js?v=3";
 
 import { convertUnit, unitGroups } from "./units.js?v=1";
 
@@ -340,6 +340,20 @@ const definitions = [
       const result = breakEven(money(values.fixed), money(values.price), money(values.variable));
       return [row("Gerekli satış", int.format(result.units) + " adet"), row("Bu satıştan ciro", tl(result.revenue)),
         row("Birim katkı", tl(result.contribution))];
+    },
+  },
+  {
+    id: "kredi",
+    fields: [field("principal", "Kredi tutarı (TL)", "100.000"), field("rate", "Aylık faiz oranı (%)", "3,49"),
+      integer("months", "Vade (ay)", "12"),
+      select("type", "Kredi türü", [["tuketici", "İhtiyaç veya taşıt (KKDF ve BSMV dahil)"], ["konut", "Konut (vergisiz)"]])],
+    note: "İhtiyaç ve taşıt kredilerinde faize %15 KKDF ve %15 BSMV eklenir. Dosya masrafı ve sigorta dahil değildir.",
+    calculate(values) {
+      const result = loanPayment(money(values.principal), values.rate, values.months, values.type === "konut" ? 0 : 0.3);
+      const rows = [row("Aylık taksit", tl(result.installment)), row("Toplam geri ödeme", tl(result.total)),
+        row("Toplam faiz", tl(result.interest))];
+      if (result.tax) rows.push(row("KKDF ve BSMV", tl(result.tax)));
+      return rows;
     },
   },
   {

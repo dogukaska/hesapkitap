@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { breakEven, electricityCost, grossMargin, marginPrice, savingMonths } from "../amounts.js";
+import { breakEven, electricityCost, grossMargin, loanPayment, marginPrice, savingMonths } from "../amounts.js";
 import { convertUnit, unitGroups } from "../units.js";
 import { tools } from "../tools.js";
 
@@ -40,4 +40,14 @@ test("ardışık indirim ikinci oranı indirimli tutara uygular", () => {
     ["160,00 TL", "144,00 TL", "56,00 TL"]);
   const margin = tools.find(t => t.id === "kar-marji").modes[0];
   assert.equal(margin.calculate({cost:"1", sale:"0,90"})[0].value, "-0,10 TL");
+});
+
+test("kredi taksiti banka ödeme planıyla aynı", () => {
+  // İş Bankası örnek planı: 400.000 TL, 24 ay, %3,4 → 27.374,92 TL taksit, 656.998,08 TL toplam
+  const r = loanPayment(40000000n, "3,4", 24, 0.3);
+  assert.equal(r.installment, 2737492n);
+  assert.equal(r.total, 65699808n);
+  assert.equal(r.interest + r.tax, r.cost);
+  assert.equal(loanPayment(120000n, "0", 12).installment, 10000n);
+  assert.throws(() => loanPayment(0n, "2", 12), RangeError);
 });
