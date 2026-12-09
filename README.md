@@ -1,13 +1,10 @@
 # Hesaplama Araçları
 
-Zam, indirim, yaş, yüzde, KDV, gün farkı, tarihe gün ekleme ve çıkarma, saat farkı, birim fiyat, yakıt maliyeti, hesap bölüşme ve oran-orantı hesapları tarayıcıda çalışır.
+Bir hesaplayıcı seç, değerleri ve birimleri gir, sonucu ekranda gör. [Hesaplama araçlarını aç](https://dogukaska.github.io/hesapkitap/)
 
-[Hesaplama araçlarını aç](https://dogukaska.github.io/hesapkitap/)
+- Zam, ardışık indirim, yüzde, KDV, hesap bölüşme ve oran-orantı hesapla.
+- Yaş, iki tarih arası, tarihe gün ekleme veya çıkarma ve saat farkı hesapla.
+- Birim fiyat, yakıt, elektrik tüketimi, kargo desisi ve TV veya monitör boyutunu karşılaştır. Birimleri dönüştür.
+- Kâr marjı, satış fiyatı, başabaş noktası ve birikim hedefini hesapla.
 
-Hesaplama araçları ve doğrulama testleri OpenAI Codex desteğiyle geliştirildi. Hesaplamalar tarayıcıda yerel olarak yapılır.
-
-Mobil form düzeni ve yerleşim kontrolleri OpenAI Codex desteğiyle güncellendi.
-
-Kargo Desisi ve TV ve Monitör Ölçüsü OpenAI Codex desteğiyle eklendi.
-
-Birim Dönüştürücü, Elektrik Tüketim Maliyeti, Kâr Marjı ve Satış Fiyatı, Başabaş Noktası ve Birikim Hedefi aynı hesaplama menüsünden açılır. İndirim Hesaplama, peş peşe uygulanan iki indirimden sonraki fiyatı da gösterir.
+Girdiğin değerler tarayıcıda işlenir. Sonuçlar seçtiğin birim ve oranlara bağlıdır. Her aracın yanındaki hesaplama varsayımlarını kontrol et.
